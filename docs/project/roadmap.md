@@ -46,7 +46,7 @@ Dentro una feature: domain per modelli e contratti Dart, data per adattatori/ser
 
 Dipendenze ammesse: domain non importa altri layer; data implementa i contratti domain; application coordina domain e riceve adattatori tramite provider; presentation osserva controller e usa componenti UI. Nessuna chiamata HTTP o gestione diretta del player nei widget.
 
-Stack di base proposto: Flutter stable, Riverpod con annotations/generator e build_runner, localizzazione Flutter/ARB. Versioni fissate insieme dopo controllo dell'SDK installato; non copiare i vecchi vincoli di PackLog. Modelli di dati e stati strutturati immutabili con Freezed. Generare la serializzazione con json_serializable per i modelli che attraversano un confine JSON. HTTP e shared_preferences si aggiungono alla prima feature che li usa. GoRouter quando la navigazione lo giustifica, non per una singola pagina.
+Stack iniziale implementato: Flutter stable, Riverpod con annotations/generator e build_runner, localizzazione Flutter/ARB. La revisione della base in questa roadmap introduce GoRouter e prevede il passaggio a easy_localization. Versioni fissate insieme dopo controllo dell'SDK installato; non copiare i vecchi vincoli di PackLog. Modelli di dati e stati strutturati immutabili con Freezed. Generare la serializzazione con json_serializable per i modelli che attraversano un confine JSON. HTTP e shared_preferences si aggiungono alla prima feature che li usa.
 
 Dichiarare provider, repository e controller Riverpod con annotazioni e code generation anche nell’app pilota. Centralizzare componenti e token riusabili in lib/ui, e usare quella base nelle feature. I generatori lavorano in sviluppo e non diventano servizi runtime.
 
@@ -114,6 +114,18 @@ Totale preliminare: 32–54 ore. Prima demo che suona: al termine della fase 2, 
 ## Stato della validazione del template
 
 L’esempio offline usa un modello Freezed con JSON generato e il wiring Riverpod generato. Frequenza esercita le stesse convenzioni su Radio e Preferiti, usa i componenti comuni dello starter nei flussi principali e conserva la lettura dei preferiti v1. Restano la generazione e la verifica di una seconda app neutra seguendo la guida.
+
+## Evoluzione dello starter secondo le convenzioni PackLog
+
+Lo starter diventa la base di riferimento per le nuove app. I flussi comuni seguono le convenzioni di PackLog. Frequenza adotta i componenti applicabili dopo che la nuova base è verificata.
+
+- Base sempre presente. GoRouter con navigazione centralizzata, Riverpod e Freezed generati, easy_localization come in PackLog per le stringhe visibili e accessibili, italiano e inglese come esempio, tema chiaro/scuro/sistema con preferenza persistente.
+- Design system. Centralizzare token semantici, tipografia, spaziature, raggi, elevazione, dimensioni dei controlli e movimento. Riutilizzare i componenti generici di PackLog dove servono. La radio avrà un tema di prodotto centralizzato per scocca, display, manopola ed equalizzatore.
+- Integrazioni attivabili. Drift con DAO e prova di migrazione. Supabase come default proposto per autenticazione e backend, con SQL e policy RLS versionati. Il sync locale resta un modulo con regole esplicite. Terraform opzionale per il provisioning del progetto, da valutare dopo la prova locale.
+- Osservabilità. Logger strutturato locale, Sentry per errori e analytics tipizzati attivabili con configurazione esplicita. Amplitude è il riferimento attuale di PackLog. Identità di «Seggram Analytics» da confermare prima di scegliere il fornitore. Gli esempi usano campi in allowlist e tengono credenziali, dati personali e URL completi fuori dagli eventi.
+- Frequenza resta la prova di adozione. Nessuna CI nuova richiesta adesso. La prova con una seconda app neutra resta aperta.
+
+Primo intervento: migrare i Preferiti a un provider asincrono generato, mantenendo i dati visibili durante il salvataggio e dopo un errore. Poi preparare la base dello starter verificando route, localizzazione, temi e componenti condivisi prima di integrare i moduli opzionali.
 
 ## Verifiche che contano
 
