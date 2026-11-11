@@ -1,5 +1,4 @@
 {
-  "@@locale": "it",
   "welcomeTitle": "Una nuova partenza",
   "welcomeBody": "Una piccola base, pronta per la tua prossima idea.",
   "loading": "Caricamento",
@@ -8,5 +7,16 @@
   "emptyTitle": "Ancora nessun elemento",
   "emptyBody": "Quando ci saranno contenuti, li troverai qui.",
   "reload": "Ricarica",
-  "retry": "Riprova"
+  "retry": "Riprova",
+  "settings": "Impostazioni",
+  "appearance": "Aspetto",
+  "themeSystem": "Sistema",
+  "themeLight": "Chiaro",
+  "themeDark": "Scuro",
+  "language": "Lingua",
+  "italian": "Italiano",
+  "english": "Inglese",
+  "themeSaveError": "Impossibile salvare il tema. Riprova.",
+  "pageNotFound": "Pagina non trovata",
+  "backHome": "Torna alla home"
 }

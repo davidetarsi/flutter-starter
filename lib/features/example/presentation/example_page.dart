@@ -1,26 +1,32 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../l10n/generated/app_localizations.dart';
+import '../../../l10n/locale_keys.g.dart';
 import '../../../ui/theme/app_motion.dart';
 import '../../../ui/theme/app_spacing.dart';
 import '../../../ui/widgets/app_button.dart';
 import '../../../ui/widgets/app_message.dart';
+import '../../../ui/widgets/app_loading.dart';
 import '../application/example_providers.dart';
 
 class ExamplePage extends ConsumerWidget {
-  const ExamplePage({super.key, required this.appName});
+  const ExamplePage({
+    super.key,
+    required this.appName,
+    required this.settingsAction,
+  });
 
   final String appName;
+  final Widget settingsAction;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
     final result = ref.watch(exampleControllerProvider);
     void reload() => ref.read(exampleControllerProvider.notifier).reload();
 
     return Scaffold(
-      appBar: AppBar(title: Text(appName)),
+      appBar: AppBar(title: Text(appName), actions: [settingsAction]),
       body: SafeArea(
         child: Align(
           alignment: Alignment.topCenter,
@@ -32,38 +38,33 @@ class ExamplePage extends ConsumerWidget {
               padding: const EdgeInsets.all(AppSpacing.large),
               children: [
                 Text(
-                  l10n.welcomeTitle,
+                  LocaleKeys.welcomeTitle.tr(context: context),
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 const SizedBox(height: AppSpacing.small),
-                Text(l10n.welcomeBody),
+                Text(LocaleKeys.welcomeBody.tr(context: context)),
                 const SizedBox(height: AppSpacing.large),
                 AnimatedSwitcher(
                   duration: AppMotion.standard(context),
                   child: result.when(
                     skipLoadingOnRefresh: false,
-                    loading: () => Padding(
+                    loading: () => AppLoading(
                       key: const ValueKey('loading'),
-                      padding: const EdgeInsets.all(AppSpacing.large),
-                      child: Center(
-                        child: CircularProgressIndicator(
-                          semanticsLabel: l10n.loading,
-                        ),
-                      ),
+                      label: LocaleKeys.loading.tr(context: context),
                     ),
                     error: (_, _) => AppMessage(
                       key: const ValueKey('error'),
-                      title: l10n.errorTitle,
-                      message: l10n.errorBody,
-                      actionLabel: l10n.retry,
+                      title: LocaleKeys.errorTitle.tr(context: context),
+                      message: LocaleKeys.errorBody.tr(context: context),
+                      actionLabel: LocaleKeys.retry.tr(context: context),
                       onAction: reload,
                     ),
                     data: (items) => items.isEmpty
                         ? AppMessage(
                             key: const ValueKey('empty'),
-                            title: l10n.emptyTitle,
-                            message: l10n.emptyBody,
-                            actionLabel: l10n.reload,
+                            title: LocaleKeys.emptyTitle.tr(context: context),
+                            message: LocaleKeys.emptyBody.tr(context: context),
+                            actionLabel: LocaleKeys.reload.tr(context: context),
                             onAction: reload,
                           )
                         : Column(
@@ -85,7 +86,10 @@ class ExamplePage extends ConsumerWidget {
                                   ),
                                 ),
                               const SizedBox(height: AppSpacing.medium),
-                              AppButton(label: l10n.reload, onPressed: reload),
+                              AppButton(
+                                label: LocaleKeys.reload.tr(context: context),
+                                onPressed: reload,
+                              ),
                             ],
                           ),
                   ),

@@ -17,4 +17,6 @@ Reload ignora comandi duplicati durante il caricamento. Una generazione invalida
 
 Come in PackLog, i modelli di dati e gli stati strutturati sono immutabili e usano Freezed. I modelli serializzati espongono fromJson/toJson generati. Dichiarare tutti i provider applicativi con @riverpod o @Riverpod, usando keepAlive per i repository e per gli stati che devono sopravvivere alle schermate. Rigenerare e versionare i file dopo modifiche a modelli o provider. Nei test sostituire i repository tramite override.
 
+GoRouter vive in lib/app/routing. L’app usa MaterialApp.router e i delegate Easy Localization. Le impostazioni salvano la modalità del tema con un provider asincrono generato. I cataloghi JSON sono la fonte dei testi e il generatore produce loader e chiavi tipizzate.
+
 Da PackLog: feature-first, token UI, Riverpod e repository. Adattamenti: bootstrap essenziale, contratti senza wiring, componenti senza dipendenze dal prodotto. PackLog non è stato modificato.

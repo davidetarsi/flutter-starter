@@ -122,10 +122,10 @@ Lo starter diventa la base di riferimento per le nuove app. I flussi comuni segu
 - Base sempre presente. GoRouter con navigazione centralizzata, Riverpod e Freezed generati, easy_localization come in PackLog per le stringhe visibili e accessibili, italiano e inglese come esempio, tema chiaro/scuro/sistema con preferenza persistente.
 - Design system. Centralizzare token semantici, tipografia, spaziature, raggi, elevazione, dimensioni dei controlli e movimento. Riutilizzare i componenti generici di PackLog dove servono. La radio avrà un tema di prodotto centralizzato per scocca, display, manopola ed equalizzatore.
 - Integrazioni attivabili. Drift con DAO e prova di migrazione. Supabase come default proposto per autenticazione e backend, con SQL e policy RLS versionati. Il sync locale resta un modulo con regole esplicite. Terraform opzionale per il provisioning del progetto, da valutare dopo la prova locale.
-- Osservabilità. Logger strutturato locale, Sentry per errori e analytics tipizzati attivabili con configurazione esplicita. Amplitude è il riferimento attuale di PackLog. Identità di «Seggram Analytics» da confermare prima di scegliere il fornitore. Gli esempi usano campi in allowlist e tengono credenziali, dati personali e URL completi fuori dagli eventi.
+- Osservabilità. Logger strutturato locale, Sentry per errori e analytics tipizzati attivabili con configurazione esplicita. Tgram Analytics è il fornitore scelto per gli eventi prodotto. La relativa integrazione è prevista nella fase di osservabilità. Gli esempi usano campi in allowlist e tengono credenziali, dati personali e URL completi fuori dagli eventi.
 - Frequenza resta la prova di adozione. Nessuna CI nuova richiesta adesso. La prova con una seconda app neutra resta aperta.
 
-Primo intervento: migrare i Preferiti a un provider asincrono generato, mantenendo i dati visibili durante il salvataggio e dopo un errore. Poi preparare la base dello starter verificando route, localizzazione, temi e componenti condivisi prima di integrare i moduli opzionali.
+Preferiti asincroni e base condivisa implementati. GoRouter collega home e impostazioni. Easy Localization genera loader e chiavi dai cataloghi IT/EN. Lingua e tema si ripristinano al riavvio. Frequenza usa la stessa base e centralizza il proprio stile radio. Analisi e test superati in entrambi, APK debug ARM64 compilati. Restano i moduli opzionali e la prova della seconda app neutra.
 
 ## Verifiche che contano
 

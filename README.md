@@ -1,6 +1,6 @@
 # Flutter starter
 
-Base minima: Flutter, Riverpod e Freezed con code generation, componenti Material 3 condivisi, italiano/inglese e una feature offline sostituibile. Nessun account o servizio esterno. Android come prima piattaforma; scaffold iOS incluso ma non verificato.
+Base minima: Flutter, Riverpod e Freezed con code generation, componenti Material 3 condivisi, GoRouter, tema persistente Sistema/Chiaro/Scuro, italiano/inglese via Easy Localization e una feature offline sostituibile. Nessun account o servizio esterno. Android come prima piattaforma; scaffold iOS incluso ma non verificato.
 
 ## Avvio
 
@@ -8,7 +8,7 @@ SDK: **Flutter 3.38.5 / Dart 3.10.4**; lockfile versionato.
 
 ```sh
 flutter pub get
-flutter gen-l10n
+bash tool/generate_l10n.sh
 dart run build_runner build --delete-conflicting-outputs
 flutter run
 ```
@@ -24,7 +24,8 @@ Controlli: `bash tool/check.sh`; aggiungere `--apk` per compilare anche Android 
 | Provider e controller | lib/features/example/application/ |
 | Schermata | lib/features/example/presentation/ |
 | Tema e componenti | lib/ui/ |
-| Testi | lib/l10n/app_it.arb e app_en.arb |
+| Testi | assets/translations/it.json e en.json |
+| Route e impostazioni | lib/app/routing e lib/app/presentation |
 
 ## Guide
 

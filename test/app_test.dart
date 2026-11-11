@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -6,10 +7,17 @@ import 'package:flutter_starter/app/app.dart';
 import 'package:flutter_starter/features/example/application/example_providers.dart';
 import 'package:flutter_starter/features/example/domain/example_item.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/controlled_repository.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    await EasyLocalization.ensureInitialized();
+  });
+
   testWidgets('renders offline example without a service connection', (
     tester,
   ) async {
@@ -32,7 +40,7 @@ void main() {
         child: const StarterApp(locale: Locale('en')),
       ),
     );
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
     repository.pending.complete(const []);
     await tester.pumpAndSettle();
@@ -50,6 +58,7 @@ void main() {
         child: const StarterApp(locale: Locale('it')),
       ),
     );
+    await tester.pump(const Duration(milliseconds: 200));
     repository.pending.completeError(StateError('secret-token'));
     await tester.pumpAndSettle();
     expect(find.textContaining('secret-token'), findsNothing);
@@ -63,6 +72,50 @@ void main() {
     ]);
     await tester.pumpAndSettle();
     expect(find.text('Recovered'), findsOneWidget);
+  });
+
+  testWidgets('settings route switches language and restores the theme', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'locale': 'it'});
+    await tester.runAsync(EasyLocalization.ensureInitialized);
+    await tester.pumpWidget(const ProviderScope(child: StarterApp()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Impostazioni'));
+    await tester.pumpAndSettle();
+    expect(find.text('Aspetto'), findsOneWidget);
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+      ThemeMode.system,
+    );
+    await tester.tap(find.text('Scuro'));
+    await tester.pumpAndSettle();
+    expect(
+      Theme.of(tester.element(find.text('Aspetto'))).brightness,
+      Brightness.dark,
+    );
+    await tester.tap(find.text('Inglese'));
+    await tester.pumpAndSettle();
+    expect(find.text('Appearance'), findsOneWidget);
+
+    expect((await SharedPreferences.getInstance()).getString('locale'), 'en');
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.runAsync(EasyLocalization.ensureInitialized);
+    await tester.pumpWidget(const ProviderScope(child: StarterApp()));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+      ThemeMode.dark,
+    );
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('System'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+      ThemeMode.system,
+    );
   });
 
   testWidgets('remains usable with large text on a narrow display', (
