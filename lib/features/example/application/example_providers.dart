@@ -7,7 +7,7 @@ import '../domain/example_repository.dart';
 
 part 'example_providers.g.dart';
 
-@riverpod
+@Riverpod(keepAlive: true)
 ExampleRepository exampleRepository(Ref ref) => InMemoryExampleRepository();
 
 @riverpod

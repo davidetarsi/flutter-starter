@@ -9,3 +9,5 @@
 7. Eseguire i controlli e verificare testo grande. Non duplicare test di getter o dei meccanismi già coperti dal framework.
 
 L'esempio attuale mostra l'intero flusso; sostituire home e test prima di cancellarlo.
+
+Per ogni feature, usare modelli Freezed e provider Riverpod annotati. Usare i componenti e i token di lib/ui per le interazioni comuni. Eseguire build_runner e aggiornare i file generati prima di eseguire analisi e test.

@@ -1,6 +1,6 @@
 # Flutter starter
 
-Base minima: Flutter, Riverpod con code generation, Material 3 parametrico, italiano/inglese e una feature offline sostituibile. Nessun account o servizio esterno. Android come prima piattaforma; scaffold iOS incluso ma non verificato.
+Base minima: Flutter, Riverpod e Freezed con code generation, componenti Material 3 condivisi, italiano/inglese e una feature offline sostituibile. Nessun account o servizio esterno. Android come prima piattaforma; scaffold iOS incluso ma non verificato.
 
 ## Avvio
 

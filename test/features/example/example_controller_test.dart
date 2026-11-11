@@ -23,7 +23,9 @@ void main() {
   test('loads data from the injected repository and exposes loading', () async {
     expect(container.read(exampleControllerProvider).isLoading, isTrue);
     final result = container.read(exampleControllerProvider.future);
-    repository.pending.complete(const [ExampleItem(id: 'one', label: 'One')]);
+    final item = ExampleItem.fromJson({'id': 'one', 'label': 'Prima'});
+    repository.pending.complete([item.copyWith(label: 'One')]);
+    expect(item.toJson(), {'id': 'one', 'label': 'Prima'});
     expect((await result).single.label, 'One');
     expect(container.read(exampleControllerProvider).isLoading, isFalse);
   });

@@ -46,9 +46,9 @@ Dentro una feature: domain per modelli e contratti Dart, data per adattatori/ser
 
 Dipendenze ammesse: domain non importa altri layer; data implementa i contratti domain; application coordina domain e riceve adattatori tramite provider; presentation osserva controller e usa componenti UI. Nessuna chiamata HTTP o gestione diretta del player nei widget.
 
-Stack di base proposto: Flutter stable, Riverpod con annotations/generator e build_runner, localizzazione Flutter/ARB. Versioni fissate insieme dopo controllo dell'SDK installato; non copiare i vecchi vincoli di PackLog. Freezed solo per modelli/stati che ne beneficiano; json_serializable dove esiste JSON. HTTP e shared_preferences si aggiungono alla prima feature che li usa. GoRouter quando la navigazione lo giustifica, non per una singola pagina.
+Stack di base proposto: Flutter stable, Riverpod con annotations/generator e build_runner, localizzazione Flutter/ARB. Versioni fissate insieme dopo controllo dell'SDK installato; non copiare i vecchi vincoli di PackLog. Modelli di dati e stati strutturati immutabili con Freezed. Generare la serializzazione con json_serializable per i modelli che attraversano un confine JSON. HTTP e shared_preferences si aggiungono alla prima feature che li usa. GoRouter quando la navigazione lo giustifica, non per una singola pagina.
 
-Riverpod con code generation è una scelta intenzionale di continuità con PackLog e con l'obiettivo di un template personale uniforme; non è necessario per ottenere un'app piccola. I generatori lavorano in sviluppo e non diventano servizi runtime.
+Dichiarare provider, repository e controller Riverpod con annotazioni e code generation anche nell’app pilota. Centralizzare componenti e token riusabili in lib/ui, e usare quella base nelle feature. I generatori lavorano in sviluppo e non diventano servizi runtime.
 
 Nessuna dipendenza base da Supabase, Drift, analytics, audio, geolocalizzazione o autenticazione. Le integrazioni opzionali saranno ricette documentate, senza costruire subito un framework di moduli o un monorepo.
 
@@ -107,9 +107,13 @@ Le stime sono ore di lavoro tecnico indicative, non un calendario o una promessa
 | 4. Integrazione affidabile | Repository Radio Browser, mirror, selezione, cache, preferiti, controller, focus audio e controlli sistema | Flusso completo con rete reale; timeout, tap rapidi, stream guasti e riavvio non generano audio concorrente | 8–12 h |
 | 5. Animazioni | Manopola, display, spia e dettagli collegati allo stato | Nessun ritardo artificiale all'ascolto; movimento ridotto rispettato e animazioni sospese in background | 4–8 h |
 | 6. Build e verifica finale | Test mirati, APK release, misura dimensione/avvio e sessione prolungata; AAB quando identificativo e firma sono configurati | APK installato su dispositivo; checklist manuale conclusa; documentazione release; AAB firmato pronto al caricamento quando credenziali disponibili | 4–6 h |
-| 7. Validazione del template | Riportare solo correzioni generiche, generare seconda app neutra, completare guide | Seconda app analizzata/testata e compilata senza audio o riferimenti a Frequenza/PackLog | 2–4 h |
+| 7. Validazione del template | Riportare solo correzioni generiche, verificare l’uso dello starter in Frequenza, generare seconda app neutra, completare guide | Seconda app analizzata/testata e compilata senza audio o riferimenti a Frequenza/PackLog | 2–4 h |
 
 Totale preliminare: 32–54 ore. Prima demo che suona: al termine della fase 2, circa 10–18 ore cumulative. La prova tecnica può far rivedere la stima prima di investire nelle animazioni. Lo scheletro da solo è rapido; la base riutilizzabile comprende anche verifica e documentazione.
+
+## Stato della validazione del template
+
+L’esempio offline usa un modello Freezed con JSON generato e il wiring Riverpod generato. Frequenza esercita le stesse convenzioni su Radio e Preferiti, usa i componenti comuni dello starter nei flussi principali e conserva la lettura dei preferiti v1. Restano la generazione e la verifica di una seconda app neutra seguendo la guida.
 
 ## Verifiche che contano
 

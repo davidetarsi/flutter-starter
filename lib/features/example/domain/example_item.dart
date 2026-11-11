@@ -1,6 +1,13 @@
-class ExampleItem {
-  const ExampleItem({required this.id, required this.label});
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  final String id;
-  final String label;
+part 'example_item.freezed.dart';
+part 'example_item.g.dart';
+
+@freezed
+class ExampleItem with _$ExampleItem {
+  const factory ExampleItem({required String id, required String label}) =
+      _ExampleItem;
+
+  factory ExampleItem.fromJson(Map<String, dynamic> json) =>
+      _$ExampleItemFromJson(json);
 }
