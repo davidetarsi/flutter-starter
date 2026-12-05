@@ -7,7 +7,7 @@ if [[ $# -gt 1 || ( $# -eq 1 && "$1" != '--apk' ) ]]; then
 fi
 flutter pub get
 bash tool/generate_l10n.sh
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze --no-pub
 flutter test --no-pub --reporter expanded

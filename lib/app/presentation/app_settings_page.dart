@@ -14,7 +14,7 @@ class AppSettingsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = ref.watch(appThemeModeProvider);
-    final currentMode = theme.value ?? ThemeMode.system;
+    final currentMode = theme.value?.mode ?? ThemeMode.system;
     final textTheme = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(title: Text(LocaleKeys.settings.tr(context: context))),
@@ -52,7 +52,7 @@ class AppSettingsPage extends ConsumerWidget {
                     icon: icon,
                     label: label.tr(context: context),
                     selected: currentMode == mode,
-                    onTap: theme.isLoading
+                    onTap: theme.isLoading || theme.value?.isSaving == true
                         ? null
                         : () async {
                             final saved = await ref

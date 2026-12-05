@@ -32,7 +32,7 @@ class _RoutedApp extends ConsumerWidget {
     debugShowCheckedModeBanner: false,
     theme: AppTheme.create(config.seedColor, Brightness.light),
     darkTheme: AppTheme.create(config.seedColor, Brightness.dark),
-    themeMode: ref.watch(appThemeModeProvider).value ?? ThemeMode.system,
+    themeMode: ref.watch(appThemeModeProvider).value?.mode ?? ThemeMode.system,
     locale: context.locale,
     localizationsDelegates: context.localizationDelegates,
     supportedLocales: context.supportedLocales,

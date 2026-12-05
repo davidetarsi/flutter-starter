@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'theme_preference.dart';
+
 part 'app_theme_mode.g.dart';
 
 @Riverpod(keepAlive: true)
@@ -10,33 +12,34 @@ class AppThemeMode extends _$AppThemeMode {
   Object? _generation;
 
   @override
-  Future<ThemeMode> build() async {
+  Future<ThemePreference> build() async {
     _generation = Object();
     ref.onDispose(() => _generation = null);
     final preferences = await SharedPreferences.getInstance();
     final saved = preferences.getString(_key);
-    return ThemeMode.values.firstWhere(
-      (mode) => mode.name == saved,
-      orElse: () => ThemeMode.system,
+    return ThemePreference(
+      mode: ThemeMode.values.firstWhere(
+        (mode) => mode.name == saved,
+        orElse: () => ThemeMode.system,
+      ),
     );
   }
 
   Future<bool> select(ThemeMode mode) async {
-    if (state.isLoading || state.value == mode) return true;
+    final previous = state.value;
+    if (state.isLoading || previous == null || previous.isSaving) return false;
+    if (previous.mode == mode) return true;
     final generation = _generation;
-    final previous = state.value ?? ThemeMode.system;
-    state = const AsyncLoading<ThemeMode>().copyWithPrevious(
-      AsyncData(previous),
-    );
+    state = AsyncData(previous.copyWith(isSaving: true));
     final result = await AsyncValue.guard(() async {
       final preferences = await SharedPreferences.getInstance();
       if (!await preferences.setString(_key, mode.name)) {
         throw StateError('Theme preference could not be saved');
       }
-      return mode;
+      return ThemePreference(mode: mode);
     });
-    if (_generation == generation) {
-      state = result.copyWithPrevious(AsyncData(previous));
+    if (_generation == generation && ref.mounted) {
+      state = result.hasError ? AsyncData(previous) : result;
     }
     return !result.hasError;
   }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderException;
 import 'package:flutter_starter/features/example/application/example_providers.dart';
 import 'package:flutter_starter/features/example/domain/example_item.dart';
 import 'package:flutter_test/flutter_test.dart';
