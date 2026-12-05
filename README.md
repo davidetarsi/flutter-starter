@@ -1,38 +1,64 @@
 # Flutter starter
 
-Base minima: Flutter, Riverpod e Freezed con code generation, componenti Material 3 condivisi, GoRouter, tema persistente Sistema/Chiaro/Scuro, italiano/inglese via Easy Localization e una feature offline sostituibile. Nessun account o servizio esterno. Android come prima piattaforma; scaffold iOS incluso ma non verificato.
+Template Flutter di Davide Tarsi per app organizzate per funzionalità. Include Riverpod e Freezed con code generation, GoRouter, componenti Material 3 condivisi, tema persistente Sistema/Chiaro/Scuro, localizzazione italiano/inglese con Easy Localization e una feature offline sostituibile.
 
 ## Avvio
 
-SDK: **Flutter 3.38.5 / Dart 3.10.4**; lockfile versionato.
+Usare Flutter **3.38.5 / Dart 3.10.4**, versione indicata dal progetto e dalla CI, con il lockfile versionato. Servono Flutter nel PATH e accesso a pub.dev per risolvere le dipendenze. Per Android occorrono Android SDK, licenze SDK accettate e Java 17 come nella CI. Per iOS occorre un Mac con la toolchain Xcode configurata. Verificare l'ambiente con `flutter doctor -v`.
 
 ```sh
+git clone https://github.com/davidetarsi/flutter-starter.git
+cd flutter-starter
 flutter pub get
 bash tool/generate_l10n.sh
 dart run build_runner build --delete-conflicting-outputs
 flutter run
 ```
 
-Controlli: `bash tool/check.sh`; aggiungere `--apk` per compilare anche Android release. La firma è quella debug dello scaffold: non è una release pronta per lo store.
+`flutter run` richiede un dispositivo o un emulatore disponibile. Usare `flutter devices` per elencarli e `flutter run -d <device-id>` per sceglierne uno. Il template include scaffold Android e iOS. Android è la piattaforma di riferimento; la verifica iOS è ancora aperta.
+
+## Comandi disponibili
+
+Eseguire i comandi dalla radice del repository.
+
+| Comando | Risultato |
+| --- | --- |
+| `bash tool/generate_l10n.sh` | Genera loader e chiavi dalle traduzioni JSON |
+| `dart run build_runner build --delete-conflicting-outputs` | Rigenera modelli, serializzazione e provider |
+| `bash tool/check.sh` | Risolve dipendenze, rigenera, verifica formato, analizza ed esegue i test |
+| `bash tool/check.sh --apk` | Aggiunge la compilazione APK release ai controlli |
+| `flutter run -d <device-id>` | Avvia l'app sul dispositivo selezionato |
+
+L'APK usa attualmente la firma debug dello scaffold. La configurazione per lo store è descritta nella [guida release](docs/release.md). Gli esiti delle verifiche sono nel [registro del template](docs/project/status.md).
+
+## Personalizzazione e riuso
 
 | Cosa cambiare | Percorso |
 | --- | --- |
-| Nome e colore | lib/app/config/app_config.dart |
-| Bootstrap e composizione | lib/app/ |
-| Contratti e modelli Dart | lib/features/example/domain/ |
-| Sorgente dei dati | lib/features/example/data/ |
-| Provider e controller | lib/features/example/application/ |
-| Schermata | lib/features/example/presentation/ |
-| Tema e componenti | lib/ui/ |
-| Testi | assets/translations/it.json e en.json |
-| Route e impostazioni | lib/app/routing e lib/app/presentation |
+| Nome e colore | `lib/app/config/app_config.dart` |
+| Bootstrap e composizione | `lib/app/` |
+| Contratti e modelli Dart | `lib/features/example/domain/` |
+| Sorgente dei dati | `lib/features/example/data/` |
+| Provider e controller | `lib/features/example/application/` |
+| Schermata | `lib/features/example/presentation/` |
+| Tema e componenti | `lib/ui/` |
+| Testi | `assets/translations/it.json` e `en.json` |
+| Route e impostazioni | `lib/app/routing/` e `lib/app/presentation/` |
+
+Per creare un'app con identificativi propri seguire la [procedura di creazione](docs/new-project.md). Il generatore `tool/create_app.sh` e i relativi flag sono pianificati. La guida ne documenta l'interfaccia proposta; la creazione attuale segue la procedura manuale.
+
+## Integrazioni e limiti aperti
+
+La base usa shared_preferences per il tema e Easy Localization per la lingua persistente. Drift, Supabase, logger strutturato, Sentry e Tgram Analytics sono previsti nella [roadmap](docs/project/roadmap.md). Stato e criteri delle integrazioni sono nella [guida dedicata](docs/integrations.md).
+
+Il progetto usa Riverpod 2.6. Runtime, annotazioni e generatori saranno aggiornati insieme nella prossima fase. Il disallineamento analyzer/Dart segnalato durante le generazioni precedenti è ancora da verificare e risolvere. Restano aperte la prova di una seconda app generata, la verifica della CI pubblicata e quella iOS.
 
 ## Guide
 
-[Architettura](docs/architecture.md) · [Nuova app](docs/new-project.md) · [Nuova feature](docs/add-feature.md) · [Design](docs/design-system.md) · [Integrazioni](docs/integrations.md) · [Release](docs/release.md) · [Stato verifiche](docs/project/status.md).
+[Architettura](docs/architecture.md) · [Nuova app](docs/new-project.md) · [Nuova feature](docs/add-feature.md) · [Design](docs/design-system.md) · [Integrazioni](docs/integrations.md) · [Release](docs/release.md) · [Roadmap](docs/project/roadmap.md) · [Stato](docs/project/status.md).
 
-## Limiti iniziali
+## Autore e licenza
 
-Usa Riverpod **2.6**, disponibile nella cache locale. L'ambiente blocca il download da pub.dev: non sono le ultime versioni. Migrare a Riverpod 3 aggiornando insieme runtime, annotations e generator, poi rieseguire i controlli. Il generatore segnala inoltre analyzer per Dart 3.9 con SDK 3.10: generazione riuscita, warning da risolvere con dipendenze aggiornate.
+Creato da [Davide Tarsi](https://github.com/davidetarsi). Distribuito con [licenza MIT](LICENSE).
 
-La presenza di test e CI non dimostra che siano passati: consultare lo stato verifiche. Nessuna misura di prestazioni, dimensione APK o prova su dispositivo è implicita in questa consegna.
+Nel riuso e nella distribuzione di copie o porzioni sostanziali del template conservare l'avviso `Copyright (c) 2026 Davide Tarsi` e il testo della licenza. La guida alla nuova app include questo passaggio.

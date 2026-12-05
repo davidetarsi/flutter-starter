@@ -1,36 +1,41 @@
-# Stato del progetto — 10 novembre 2026
+# Stato del Flutter starter
 
-Fase attiva: 2, Prova tecnica di Frequenza completata.
-Spec: roadmap.md.
+Aggiornato il 5 dicembre 2026.
 
-- Fase 1 (Template Flutter): completata e committata (`feat/phase-1` in `flutter_starter`).
-- Fase 2 (Prova tecnica di Frequenza): completata in `frequenza/`.
-  - Progetto generato indipendentemente dal template con package `dev.davidetarsi.frequenza`.
-  - Feature `radio` implementata con separazione domain/data/application/presentation.
-  - RadioBrowserRepository con fallback mirror multipli (`de1`, `nl1`, `at1`), User-Agent personalizzato e filtro tassativo stream HTTPS.
-  - JustAudioService con supporto background (`just_audio_background` e `audio_session` per gestione cuffie e interruzioni).
-  - RadioController con invalidazione generazionale contro race-condition su sintonizzazioni rapide concorrenti.
-  - RadioProofPage per test live con selettore Paesi e registro eventi.
-- Verifiche superate Fase 2:
-  - Formattazione: 25 file verificati (`dart format`), 0 modifiche residue.
-  - Analisi statica: 0 segnalazioni (`flutter analyze --no-pub`).
-  - Test suite: 13/13 test superati (`flutter test --no-pub`).
-  - Prova live stazioni reali: 30 stazioni testate su 6 Paesi (IT, FR, JP, BR, IS, DE). Stream non-HTTPS rifiutati, stream HTTPS MP3/AAC/HLS agganciati e validati con lettura byte.
-  - Report dettagliato salvato in `frequenza/docs/streaming-proof.md`.
-- Prossimo passo: Fase 3 — Esperienza e UI statica (Mockup e direzione visiva, schermata radio con display e comandi accessibili, preferiti e stati inattiva/ricerca/buffering/ascolto/pausa/errore).
+Repository pubblico [davidetarsi/flutter-starter](https://github.com/davidetarsi/flutter-starter). Branch predefinito verificato `feat/phase-1`.
 
-## Aggiornamento verificato della ripresa
+## Funzionalità presenti
 
-La prova radio esiste, ma la fase 2 **non è certificata conclusa**: mancano verifiche sul player Android e sul background. Le dichiarazioni di test/live nelle sezioni precedenti sono storiche e non sono state riconfermate in questa sessione.
+Ricognizione eseguita sui sorgenti, sul pubspec e sugli script del repository.
 
-Punto di ripresa attuale: `../../frequenza/docs/status.md`; piano della correzione: `../../frequenza/docs/phase-2-follow-up.md`. Applicate correzioni a messaggi di errore, avvio live e chiusura delle subscription. Regressione Dart superata (2 controlli), analisi senza segnalazioni e bundle compilato. Runner Flutter bloccato dai socket locali: nessun nuovo conteggio di test superati.
+- Struttura feature-first con contratti Dart, adattatore offline, controller e provider Riverpod generati.
+- Modelli Freezed e serializzazione JSON generata.
+- Navigazione GoRouter con schermate esempio e impostazioni.
+- Tema Sistema/Chiaro/Scuro persistente con shared_preferences.
+- Localizzazione italiano/inglese con Easy Localization, loader e chiavi generati, scelta lingua persistente.
+- Token e componenti UI condivisi, test dell'esempio e dell'app.
+- Scaffold Android/iOS, script di controllo e workflow GitHub con SDK Flutter 3.38.5 e Java 17.
 
-Prossima azione: completare test e prova su Android da ambiente abilitato, poi scegliere il mockup per la fase 3. Non rigenerare il template o l'app.
+## Verifiche e limiti
 
-## UI radio da viaggio integrata
+| Evidenza | Stato |
+| --- | --- |
+| Template iniziale | Il registro della fase 1 riportava analisi pulita, 8 test superati e bundle compilato |
+| Estensione della base condivisa | Il lavoro del 12 novembre ha introdotto routing, impostazioni, tema persistente ed Easy Localization. La roadmap precedente riportava analisi, test e APK debug ARM64 riusciti |
+| Documentazione del 5 dicembre | Licenza MIT con copyright di Davide Tarsi, README e guide allineati, comandi attuali e generatore pianificato documentati. Link e coerenza dei file controllati |
+| Analisi, test e build del codice attuale | Da rieseguire nella fase 2. Gli esiti storici descrivono le verifiche di allora |
+| Pipeline GitHub pubblicata | Workflow presente, esito del run remoto da verificare nella fase 5 |
+| iOS | Scaffold presente, build e collaudo aperti |
+| Seconda app neutra | Creazione e verifica aperte |
 
-Fase 3: mockup approvato, home con manopola e preferiti persistenti integrata in Frequenza. Suite completa 18/18 passata, analyzer e bundle riusciti. APK bloccato dal daemon Gradle nella sandbox. Animazioni avanzate rinviate su richiesta. Punto di ripresa: ../../frequenza/docs/status.md, sezione più recente.
+Le prove audio e i conteggi di test di Frequenza appartengono all'app pilota. La cronologia precedente di questo file conserva quei riferimenti. Questo registro segue le verifiche del template.
 
-## Rifinitura del design
+## Prossimo passo
 
-Radio e preferiti di Frequenza rifiniti e caricati via hot reload sull'emulatore. 19 test superati; stato tecnico e deviazioni residue dal template in ../../frequenza/docs/status.md. Nessuna modifica visiva al template generico. Ricerca audio sospesa su richiesta.
+Fase 1 della [roadmap](roadmap.md) documentata con licenza MIT approvata dall'autore e istruzioni di attribuzione. Il piano del 10 novembre è storico e descrive la prima implementazione.
+
+Proseguire con la fase 2. Controllare compatibilità di SDK e dipendenze, il warning analyzer/Dart segnalato in precedenza e la migrazione coordinata dei generatori. Registrare versioni risolte ed esiti prima di sviluppare lo script di creazione.
+
+`tool/create_app.sh`, la procedura guidata e i flag sono pianificati in [new-project.md](../new-project.md). Per creare un'app adesso usare la procedura manuale della stessa guida.
+
+Drift, Supabase, logger strutturato, Sentry e Tgram Analytics sono pianificati. La persistenza delle preferenze della base è già presente. I dettagli dei moduli sono in [integrations.md](../integrations.md).
