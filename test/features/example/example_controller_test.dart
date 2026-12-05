@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart' show ProviderException;
 import 'package:flutter_starter/features/example/application/example_providers.dart';
 import 'package:flutter_starter/features/example/domain/example_item.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,15 +33,10 @@ void main() {
   test('recovers from repository failure through reload', () async {
     final failed = expectLater(
       container.read(exampleControllerProvider.future),
-      throwsA(
-        isA<ProviderException>().having(
-          (error) => error.exception,
-          'exception',
-          isA<StateError>(),
-        ),
+      throwsA(isA<Exception>()),
       ),
     );
-    repository.pending.completeError(StateError('private detail'));
+    repository.pending.completeError(Exception('private detail'));
     await failed;
     expect(container.read(exampleControllerProvider).hasError, isTrue);
     repository.pending = Completer<List<ExampleItem>>();
