@@ -10,7 +10,10 @@ part 'example_providers.g.dart';
 @Riverpod(keepAlive: true)
 ExampleRepository exampleRepository(Ref ref) => InMemoryExampleRepository();
 
-@riverpod
+// Keep recovery explicit through the Reload action.
+Duration? _noRetry(int retryCount, Object error) => null;
+
+@Riverpod(retry: _noRetry)
 class ExampleController extends _$ExampleController {
   Object? _generation;
 

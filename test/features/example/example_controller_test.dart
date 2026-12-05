@@ -33,7 +33,13 @@ void main() {
   test('recovers from repository failure through reload', () async {
     final failed = expectLater(
       container.read(exampleControllerProvider.future),
-      throwsStateError,
+      throwsA(
+        isA<ProviderException>().having(
+          (error) => error.exception,
+          'exception',
+          isA<StateError>(),
+        ),
+      ),
     );
     repository.pending.completeError(StateError('private detail'));
     await failed;

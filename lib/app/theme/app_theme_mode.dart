@@ -22,9 +22,9 @@ class AppThemeMode extends _$AppThemeMode {
   }
 
   Future<bool> select(ThemeMode mode) async {
-    if (state.isLoading || state.valueOrNull == mode) return true;
+    if (state.isLoading || state.value == mode) return true;
     final generation = _generation;
-    final previous = state.valueOrNull ?? ThemeMode.system;
+    final previous = state.value ?? ThemeMode.system;
     state = const AsyncLoading<ThemeMode>().copyWithPrevious(
       AsyncData(previous),
     );

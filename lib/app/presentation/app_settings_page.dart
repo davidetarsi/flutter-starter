@@ -14,7 +14,7 @@ class AppSettingsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = ref.watch(appThemeModeProvider);
-    final currentMode = theme.valueOrNull ?? ThemeMode.system;
+    final currentMode = theme.value ?? ThemeMode.system;
     final textTheme = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(title: Text(LocaleKeys.settings.tr(context: context))),

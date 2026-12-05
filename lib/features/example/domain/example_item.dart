@@ -4,7 +4,7 @@ part 'example_item.freezed.dart';
 part 'example_item.g.dart';
 
 @freezed
-class ExampleItem with _$ExampleItem {
+abstract class ExampleItem with _$ExampleItem {
   const factory ExampleItem({required String id, required String label}) =
       _ExampleItem;
 
