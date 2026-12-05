@@ -25,9 +25,11 @@ Pianificare nel dettaglio solo la fase corrente. Per ciascuna fase implementare,
 
 ## Fase corrente
 
-Fase 1, aggiornamento della documentazione e licenza. File coinvolti `LICENSE`, `README.md`, `docs/new-project.md`, `docs/integrations.md`, `docs/project/roadmap.md` e `docs/project/status.md`. Il piano iniziale in `docs/superpowers/plans/2026-11-10-phase-1.md` viene indicato come storico.
+Fase 1 completata con documentazione aggiornata e licenza MIT. Fase 2 in verifica sul branch `chore/dependency-alignment`.
 
-La verifica riguarda testo MIT, attribuzione, collegamenti interni, corrispondenza tra comandi documentati e script, stato dei moduli e assenza di riferimenti a checkout esterni necessari al riuso.
+SDK mantenuto a Flutter 3.38.5 / Dart 3.10.4. Aggiornare insieme runtime Riverpod, annotazioni e generatori, Freezed, serializzazione JSON e build_runner. Adattare gli accessi ad AsyncValue e i modelli Freezed, preservare il recupero esplicito dell'esempio e la gestione delle scritture del tema. Versionare lockfile e output generati.
+
+Verificare generazione, formattazione, analisi, test del controller e della UI, salvataggi concorrenti e disposal. Compilare l'APK Android e controllare che una nuova generazione lasci invariati i file versionati. Registrare gli esiti in [status.md](status.md).
 
 ## Generatore e moduli previsti
 

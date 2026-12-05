@@ -5,7 +5,7 @@ SDK fissato: Flutter 3.38.5, Dart 3.10.4. Per CI Android Java 17.
 ```sh
 flutter pub get
 bash tool/generate_l10n.sh
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze --no-pub
 flutter test --no-pub --reporter expanded

@@ -20,3 +20,9 @@ Come in PackLog, i modelli di dati e gli stati strutturati sono immutabili e usa
 GoRouter vive in lib/app/routing. L’app usa MaterialApp.router e i delegate Easy Localization. Le impostazioni salvano la modalità del tema con un provider asincrono generato. I cataloghi JSON sono la fonte dei testi e il generatore produce loader e chiavi tipizzate.
 
 Da PackLog: feature-first, token UI, Riverpod e repository. Adattamenti: bootstrap essenziale, contratti senza wiring, componenti senza dipendenze dal prodotto. PackLog non è stato modificato.
+
+## Riverpod 3 e salvataggi asincroni
+
+L'esempio mantiene il recupero degli errori su azione dell'utente con una policy di retry esplicita sul controller. I test verificano il tipo originale dell'errore esposto dalla future del controller. La policy di retry è testata anche con Exception, per cui Riverpod 3 attiverebbe il retry automatico predefinito.
+
+Il tema usa ThemePreference, uno stato Freezed con modalità e indicatore isSaving. Durante la scrittura resta disponibile la modalità precedente e i comandi concorrenti vengono ignorati. Dopo un errore viene ripristinato lo stato precedente e la UI mostra il messaggio localizzato. I risultati asincroni vengono applicati solo alla generazione ancora attiva del provider.

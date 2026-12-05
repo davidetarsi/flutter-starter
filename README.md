@@ -11,7 +11,7 @@ git clone https://github.com/davidetarsi/flutter-starter.git
 cd flutter-starter
 flutter pub get
 bash tool/generate_l10n.sh
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 flutter run
 ```
 
@@ -24,7 +24,7 @@ Eseguire i comandi dalla radice del repository.
 | Comando | Risultato |
 | --- | --- |
 | `bash tool/generate_l10n.sh` | Genera loader e chiavi dalle traduzioni JSON |
-| `dart run build_runner build --delete-conflicting-outputs` | Rigenera modelli, serializzazione e provider |
+| `dart run build_runner build` | Rigenera modelli, serializzazione e provider |
 | `bash tool/check.sh` | Risolve dipendenze, rigenera, verifica formato, analizza ed esegue i test |
 | `bash tool/check.sh --apk` | Aggiunge la compilazione APK release ai controlli |
 | `flutter run -d <device-id>` | Avvia l'app sul dispositivo selezionato |
@@ -51,7 +51,7 @@ Per creare un'app con identificativi propri seguire la [procedura di creazione](
 
 La base usa shared_preferences per il tema e Easy Localization per la lingua persistente. Drift, Supabase, logger strutturato, Sentry e Tgram Analytics sono previsti nella [roadmap](docs/project/roadmap.md). Stato e criteri delle integrazioni sono nella [guida dedicata](docs/integrations.md).
 
-Il progetto usa Riverpod 2.6. Runtime, annotazioni e generatori saranno aggiornati insieme nella prossima fase. Il disallineamento analyzer/Dart segnalato durante le generazioni precedenti è ancora da verificare e risolvere. Restano aperte la prova di una seconda app generata, la verifica della CI pubblicata e quella iOS.
+Il branch `chore/dependency-alignment` usa Riverpod 3.0.3 e Freezed 3.2.3 con Flutter 3.38.5 / Dart 3.10.4. Generazione, analisi, 11 test e compilazione APK sono riusciti in CI. La migrazione resta aperta fino al salvataggio del nuovo lockfile e dei sorgenti generati e al controllo finale delle differenze. Restano aperte la prova di una seconda app generata, la verifica della CI pubblicata e quella iOS.
 
 ## Guide
 

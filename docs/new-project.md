@@ -14,7 +14,7 @@ Usare Flutter 3.38.5 / Dart 3.10.4, la configurazione corrente del template. Pre
 ```sh
 flutter pub get
 bash tool/generate_l10n.sh
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 bash tool/check.sh --apk
 flutter run
 ```
