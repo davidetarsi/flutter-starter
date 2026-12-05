@@ -34,7 +34,6 @@ void main() {
     final failed = expectLater(
       container.read(exampleControllerProvider.future),
       throwsA(isA<Exception>()),
-      ),
     );
     repository.pending.completeError(Exception('private detail'));
     await failed;
