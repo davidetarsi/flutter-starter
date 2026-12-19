@@ -8,6 +8,6 @@
 
 ## Checklist
 
-- [ ] The branch starts from `develop` and the pull request targets `develop`
+- [ ] The pull request targets `main`
 - [ ] `bash tool/check.sh` passes locally, and the regenerated files are committed
 - [ ] New texts are in both `assets/translations/it.json` and `en.json`

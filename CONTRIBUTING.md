@@ -69,14 +69,13 @@ Some more rules:
 
 ## Branches and pull requests
 
-1. Fork the repository and create a branch from **`develop`**, named after the
+1. Fork the repository and create a branch from **`main`**, named after the
    change: `fix/short-description`, `feat/short-description`,
    `docs/short-description`.
 2. Write commits in the
    [Conventional Commits](https://www.conventionalcommits.org) style:
    `fix(theme): …`, `feat(example): …`. English or Italian are both fine.
-3. Open the pull request against **`develop`**, never `main`: `main` only
-   receives releases from `develop`.
+3. Open the pull request against **`main`**.
 4. Fill in the pull request template. Add screenshots when the UI changes.
 5. CI runs the checks on every pull request. The maintainer reviews it, may
    ask for changes, and merges it when it is ready.
