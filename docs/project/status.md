@@ -36,7 +36,7 @@ Branch di lavoro `chore/dependency-alignment`. SDK mantenuto a Flutter 3.38.5 / 
 
 La gestione del tema usa uno stato Freezed con modalità e indicatore di salvataggio, preserva il tema durante la scrittura e scarta aggiornamenti successivi al disposal. Due regressioni verificano scritture concorrenti e completamento dopo disposal. Il controller esempio conserva il recupero su azione dell'utente con retry esplicito.
 
-La [CI del branch, run 7](https://github.com/davidetarsi/flutter-starter/actions/runs/47573195528), ha superato generazione, formattazione, analisi, 11 test e compilazione APK release (47,2 MB, firma debug dello scaffold). Il warning analyzer/Dart e l'opzione rimossa di build_runner sono risolti nella generazione verificata. Il controllo finale `git diff --exit-code -- lib` fallisce perché i nuovi output devono ancora essere versionati.
+La [CI del branch, run 7](https://github.com/davidetarsi/flutter-starter/actions/runs/47573195528), ha superato generazione, formattazione, analisi, 11 test e compilazione APK release (47,2 MB, firma debug dello scaffold). Il warning analyzer/Dart e l'opzione rimossa di build_runner sono risolti nella generazione verificata. Il 19 dicembre 2026 lockfile e sorgenti generati sono stati rigenerati con `bash tool/check.sh` (analisi pulita, 11 test superati) e versionati: il confronto `git diff --exit-code -- lib` non ha più output da aggiungere.
 
 Lockfile e output rigenerati sono disponibili nell'artifact `dependency-migration-outputs` dello stesso run per sette giorni. Devono essere salvati nel branch e verificati con un nuovo controllo delle differenze prima dell'integrazione. La pipeline del branch conserva temporaneamente quel passaggio di raccolta degli output.
 

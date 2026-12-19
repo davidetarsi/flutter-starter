@@ -6,21 +6,50 @@ part of 'app_theme_mode.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$appThemeModeHash() => r'1c7ad8de4ca1bfe67299ab28e83a4a79a6efa2d4';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [AppThemeMode].
 @ProviderFor(AppThemeMode)
-final appThemeModeProvider =
-    AsyncNotifierProvider<AppThemeMode, ThemeMode>.internal(
-      AppThemeMode.new,
-      name: r'appThemeModeProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$appThemeModeHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+const appThemeModeProvider = AppThemeModeProvider._();
 
-typedef _$AppThemeMode = AsyncNotifier<ThemeMode>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class AppThemeModeProvider
+    extends $AsyncNotifierProvider<AppThemeMode, ThemePreference> {
+  const AppThemeModeProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'appThemeModeProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$appThemeModeHash();
+
+  @$internal
+  @override
+  AppThemeMode create() => AppThemeMode();
+}
+
+String _$appThemeModeHash() => r'7c1a9f6e7618771ea2cbf3ba5d8e91ad38331c6e';
+
+abstract class _$AppThemeMode extends $AsyncNotifier<ThemePreference> {
+  FutureOr<ThemePreference> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final created = build();
+    final ref = this.ref as $Ref<AsyncValue<ThemePreference>, ThemePreference>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<ThemePreference>, ThemePreference>,
+              AsyncValue<ThemePreference>,
+              Object?,
+              Object?
+            >;
+    element.handleValue(ref, created);
+  }
+}
