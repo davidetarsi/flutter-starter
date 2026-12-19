@@ -1,10 +1,12 @@
 # Flutter starter
 
-Template Flutter di Davide Tarsi per app organizzate per funzionalità. Include Riverpod e Freezed con code generation, GoRouter, componenti Material 3 condivisi, tema persistente Sistema/Chiaro/Scuro, localizzazione italiano/inglese con Easy Localization e una feature offline sostituibile.
+**English** · [Italiano](README.it.md)
 
-## Avvio
+A Flutter template for feature-first apps. It includes Riverpod and Freezed with code generation, GoRouter, shared Material 3 components, a persistent System/Light/Dark theme, Italian and English localization with Easy Localization, and an offline example feature you can replace.
 
-Usare Flutter **3.38.5 / Dart 3.10.4**, versione indicata dal progetto e dalla CI, con il lockfile versionato. Servono Flutter nel PATH e accesso a pub.dev per risolvere le dipendenze. Per Android occorrono Android SDK, licenze SDK accettate e Java 17 come nella CI. Per iOS occorre un Mac con la toolchain Xcode configurata. Verificare l'ambiente con `flutter doctor -v`.
+## Getting started
+
+Use Flutter **3.38.5 / Dart 3.10.4**, the version used by the project and by CI, with the committed lockfile. Android needs the Android SDK with accepted licenses and Java 17; iOS needs a Mac with Xcode. Check your setup with `flutter doctor -v`.
 
 ```sh
 git clone https://github.com/davidetarsi/flutter-starter.git
@@ -15,50 +17,54 @@ dart run build_runner build
 flutter run
 ```
 
-`flutter run` richiede un dispositivo o un emulatore disponibile. Usare `flutter devices` per elencarli e `flutter run -d <device-id>` per sceglierne uno. Il template include scaffold Android e iOS. Android è la piattaforma di riferimento; la verifica iOS è ancora aperta.
+`flutter run` needs a device or an emulator: `flutter devices` lists them, `flutter run -d <device-id>` picks one. Android is the reference platform; iOS has a scaffold but has not been verified yet.
 
-## Comandi disponibili
+## Commands
 
-Eseguire i comandi dalla radice del repository.
+Run them from the repository root.
 
-| Comando | Risultato |
+| Command | What it does |
 | --- | --- |
-| `bash tool/generate_l10n.sh` | Genera loader e chiavi dalle traduzioni JSON |
-| `dart run build_runner build` | Rigenera modelli, serializzazione e provider |
-| `bash tool/check.sh` | Risolve dipendenze, rigenera, verifica formato, analizza ed esegue i test |
-| `bash tool/check.sh --apk` | Aggiunge la compilazione APK release ai controlli |
-| `flutter run -d <device-id>` | Avvia l'app sul dispositivo selezionato |
+| `bash tool/generate_l10n.sh` | Generates the loader and the keys from the JSON translations |
+| `dart run build_runner build` | Regenerates models, serialization and providers |
+| `bash tool/check.sh` | Resolves dependencies, regenerates, checks formatting, analyzes and runs the tests |
+| `bash tool/check.sh --apk` | Also builds a release APK |
+| `flutter run -d <device-id>` | Runs the app on the selected device |
 
-L'APK usa attualmente la firma debug dello scaffold. La configurazione per lo store è descritta nella [guida release](docs/release.md). Gli esiti delle verifiche sono nel [registro del template](docs/project/status.md).
+The APK is signed with the scaffold's debug key. Store signing is described in the [release guide](docs/release.md).
 
-## Personalizzazione e riuso
+## Making it your own
 
-| Cosa cambiare | Percorso |
+| What to change | Where |
 | --- | --- |
-| Nome e colore | `lib/app/config/app_config.dart` |
-| Bootstrap e composizione | `lib/app/` |
-| Contratti e modelli Dart | `lib/features/example/domain/` |
-| Sorgente dei dati | `lib/features/example/data/` |
-| Provider e controller | `lib/features/example/application/` |
-| Schermata | `lib/features/example/presentation/` |
-| Tema e componenti | `lib/ui/` |
-| Testi | `assets/translations/it.json` e `en.json` |
-| Route e impostazioni | `lib/app/routing/` e `lib/app/presentation/` |
+| Name and colour | `lib/app/config/app_config.dart` |
+| Bootstrap and composition | `lib/app/` |
+| Dart contracts and models | `lib/features/example/domain/` |
+| Data source | `lib/features/example/data/` |
+| Providers and controllers | `lib/features/example/application/` |
+| Screen | `lib/features/example/presentation/` |
+| Theme and components | `lib/ui/` |
+| Texts | `assets/translations/it.json` and `en.json` |
+| Routes and settings | `lib/app/routing/` and `lib/app/presentation/` |
 
-Per creare un'app con identificativi propri seguire la [procedura di creazione](docs/new-project.md). Il generatore `tool/create_app.sh` e i relativi flag sono pianificati. La guida ne documenta l'interfaccia proposta; la creazione attuale segue la procedura manuale.
+To create an app with its own identifiers, follow the [new app guide](docs/new-project.md). A generator script, `tool/create_app.sh`, is planned; until then the steps are manual.
 
-## Integrazioni e limiti aperti
+## Integrations and open points
 
-La base usa shared_preferences per il tema e Easy Localization per la lingua persistente. Drift, Supabase, logger strutturato, Sentry e Tgram Analytics sono previsti nella [roadmap](docs/project/roadmap.md). Stato e criteri delle integrazioni sono nella [guida dedicata](docs/integrations.md).
+The theme is stored with shared_preferences and the language with Easy Localization. Drift, Supabase, structured logging, Sentry and Tgram Analytics are on the [roadmap](docs/project/roadmap.md); their status is in the [integrations guide](docs/integrations.md).
 
-Il branch `chore/dependency-alignment` usa Riverpod 3.0.3 e Freezed 3.2.3 con Flutter 3.38.5 / Dart 3.10.4. Generazione, analisi, 11 test e compilazione APK sono riusciti in CI. La migrazione resta aperta fino al salvataggio del nuovo lockfile e dei sorgenti generati e al controllo finale delle differenze. Restano aperte la prova di una seconda app generata, la verifica della CI pubblicata e quella iOS.
+Still open: the generator script, a second app created from the template, and the iOS build.
 
-## Guide
+## Guides
 
-[Architettura](docs/architecture.md) · [Nuova app](docs/new-project.md) · [Nuova feature](docs/add-feature.md) · [Design](docs/design-system.md) · [Integrazioni](docs/integrations.md) · [Release](docs/release.md) · [Roadmap](docs/project/roadmap.md) · [Stato](docs/project/status.md).
+The guides are in Italian for now: [Architecture](docs/architecture.md) · [New app](docs/new-project.md) · [New feature](docs/add-feature.md) · [Design](docs/design-system.md) · [Integrations](docs/integrations.md) · [Release](docs/release.md) · [Roadmap](docs/project/roadmap.md) · [Status](docs/project/status.md).
 
-## Autore e licenza
+## Contributing
 
-Creato da [Davide Tarsi](https://github.com/davidetarsi). Distribuito con [licenza MIT](LICENSE).
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md); security problems go through the [security policy](SECURITY.md).
 
-Nel riuso e nella distribuzione di copie o porzioni sostanziali del template conservare l'avviso `Copyright (c) 2026 Davide Tarsi` e il testo della licenza. La guida alla nuova app include questo passaggio.
+## Author and license
+
+Created by [Davide Tarsi](https://github.com/davidetarsi). Released under the [MIT License](LICENSE).
+
+When you reuse or redistribute the template, or substantial parts of it, keep the `Copyright (c) 2026 Davide Tarsi` notice and the license text. The new app guide includes this step.
