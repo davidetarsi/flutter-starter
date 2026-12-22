@@ -6,8 +6,8 @@ part of 'example_item.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$ExampleItemImpl _$$ExampleItemImplFromJson(Map<String, dynamic> json) =>
-    _$ExampleItemImpl(id: json['id'] as String, label: json['label'] as String);
+_ExampleItem _$ExampleItemFromJson(Map<String, dynamic> json) =>
+    _ExampleItem(id: json['id'] as String, label: json['label'] as String);
 
-Map<String, dynamic> _$$ExampleItemImplToJson(_$ExampleItemImpl instance) =>
+Map<String, dynamic> _$ExampleItemToJson(_ExampleItem instance) =>
     <String, dynamic>{'id': instance.id, 'label': instance.label};
