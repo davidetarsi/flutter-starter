@@ -36,15 +36,15 @@ Branch di lavoro `chore/dependency-alignment`. SDK mantenuto a Flutter 3.38.5 / 
 
 La gestione del tema usa uno stato Freezed con modalità e indicatore di salvataggio, preserva il tema durante la scrittura e scarta aggiornamenti successivi al disposal. Due regressioni verificano scritture concorrenti e completamento dopo disposal. Il controller esempio conserva il recupero su azione dell'utente con retry esplicito.
 
-La [CI del branch, run 7](https://github.com/davidetarsi/flutter-starter/actions/runs/47573195528), ha superato generazione, formattazione, analisi, 11 test e compilazione APK release (47,2 MB, firma debug dello scaffold). Il warning analyzer/Dart e l'opzione rimossa di build_runner sono risolti nella generazione verificata. Il controllo finale `git diff --exit-code -- lib` fallisce perché i nuovi output devono ancora essere versionati.
+La [CI del branch, run 7](https://github.com/davidetarsi/flutter-starter/actions/runs/47573195528), ha superato generazione, formattazione, analisi, 11 test e compilazione APK release (47,2 MB, firma debug dello scaffold). Il warning analyzer/Dart e l'opzione rimossa di build_runner sono risolti nella generazione verificata. Il 19 dicembre 2026 lockfile e sorgenti generati sono stati rigenerati con `bash tool/check.sh` (analisi pulita, 11 test superati) e versionati: il confronto `git diff --exit-code -- lib` non ha più output da aggiungere.
 
-Lockfile e output rigenerati sono disponibili nell'artifact `dependency-migration-outputs` dello stesso run per sette giorni. Devono essere salvati nel branch e verificati con un nuovo controllo delle differenze prima dell'integrazione. La pipeline del branch conserva temporaneamente quel passaggio di raccolta degli output.
+Il 27 dicembre 2026 è stata trovata la causa della CI rossa sul confronto dei file generati: `easy_localization:generate` scrive le lingue nell'ordine del file system, che cambia tra la CI e la macchina di sviluppo. Ora `tool/sort_l10n.dart` le ordina (soluzione già usata in Frequenza). Anche `pubspec.lock` era stato risolto con un SDK più recente: rigenerato con Flutter 3.38.5 e incluso nel controllo delle differenze. `bash tool/check.sh`: 13 test superati. Tolto il passaggio temporaneo che raccoglieva gli output.
 
 ## Prossimo passo
 
 Fase 1 della [roadmap](roadmap.md) documentata con licenza MIT approvata dall'autore e istruzioni di attribuzione. Il piano del 10 novembre è storico e descrive la prima implementazione.
 
-Completare la fase 2 versionando lockfile e output dei generatori, rieseguire la CI con controllo delle differenze e registrare gli esiti. La fase seguente è il generatore della nuova app.
+Unire la fase 2 dopo la CI verde sul branch. La fase seguente è il generatore della nuova app.
 
 `tool/create_app.sh`, la procedura guidata e i flag sono pianificati in [new-project.md](../new-project.md). Per creare un'app adesso usare la procedura manuale della stessa guida.
 
