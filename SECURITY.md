@@ -1,0 +1,19 @@
+# Security policy
+
+## Reporting a vulnerability
+
+Please **do not open a public issue** for a security problem.
+
+Report it privately through GitHub instead: go to the
+[Security tab](https://github.com/davidetarsi/flutter-starter/security) of this
+repository and choose **Report a vulnerability**. Only the maintainer can see
+the report.
+
+Please include what you found, how to reproduce it and the commit of the
+template you used. You will get a reply as soon as possible, and you will be
+credited in the fix if you wish.
+
+## Supported versions
+
+Only the latest commit on `main` receives security fixes. Apps created from the
+template need to apply them themselves.

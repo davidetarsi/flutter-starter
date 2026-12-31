@@ -1,0 +1,33 @@
+name: 🐛 Bug report
+description: Something in the template does not work as it should.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead? Paste the exact error message if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `bash tool/check.sh`
+        2. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Template commit
+      description: The commit you started from, or the one your app last pulled.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: The first lines of `flutter doctor -v`, and the device or emulator if it happens at runtime.
+      render: text
+    validations:
+      required: true
